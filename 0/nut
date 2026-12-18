@@ -14,10 +14,7 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-#include "epsilon"
-#include "k"
-
-nu_turbulenta  #eval{ $C_mu * pow($k_turbulenta, 2) / $epsilon_turbulenta };
+#include "../system/caseConstants"
 
 dimensions      [0 2 -1 0 0 0 0];
 

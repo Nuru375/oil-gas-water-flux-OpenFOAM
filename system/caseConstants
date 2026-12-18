@@ -1,0 +1,14 @@
+// Constantes del caso
+U_gas  0.05;
+C_mu  0.09; // Constante de Smagorinsky-Lilly
+D_tubo  0.1524; // Diámetro del tubo [m]
+
+// Cálculo de las constantes de turbulencia
+Reynolds  #eval{ $U_gas * $D_tubo / 1.5e-5 };
+I_turbulenta  #eval{ 0.16 * pow($Reynolds, -0.125) };
+k_turbulenta  #eval{ 1.5 * pow($I_turbulenta, 2) * pow($U_gas, 2) };
+
+l_mezcla  #eval{ 0.07 * $D_tubo }; // Longitud de mezcla empírica [m]
+epsilon_turbulenta  #eval{ pow($C_mu, 0.75) * pow($k_turbulenta, 1.5) / $l_mezcla };
+
+nu_turbulenta  #eval{ $C_mu * pow($k_turbulenta, 2) / $epsilon_turbulenta };

@@ -14,12 +14,7 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-#include "U.gas"
-
-D_tubo  0.004; // Diámetro del tubo [m]
-Reynolds  #eval{ $U_gas * $D_tubo / 1.5e-5 };
-I_turbulenta  #eval{ 0.16 * pow($Reynolds, -0.125) };
-k_turbulenta  #eval{ 1.5 * pow($I_turbulenta, 2) * pow($U_gas, 2) };
+#include "../system/caseConstants"
 
 dimensions      [0 2 -2 0 0 0 0];
 

@@ -14,7 +14,7 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-U_gas  0.05;
+#include "../system/caseConstants"
 
 dimensions      [0 1 -1 0 0 0 0];
 

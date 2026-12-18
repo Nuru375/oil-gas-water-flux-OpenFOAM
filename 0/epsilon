@@ -14,11 +14,7 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-#include "k"
-
-C_mu  0.09; // Constante de Smagorinsky-Lilly
-l_mezcla  #eval{ 0.07 * $D_tubo }; // Longitud de mezcla empírica [m]
-epsilon_turbulenta  #eval{ pow($C_mu, 0.75) * pow($k_turbulenta, 1.5) / $l_mezcla };
+#include "../system/caseConstants"
 
 dimensions      [0 2 -3 0 0 0 0];
 

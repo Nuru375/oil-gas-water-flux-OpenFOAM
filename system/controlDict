@@ -1,0 +1,93 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application     multiphaseEulerFoam;
+
+startFrom       startTime; // latestTime
+
+startTime       0;
+
+stopAt          endTime;
+
+endTime         5;
+
+// Delta de tiempo y Couran
+deltaT          1e-5;
+adjustTimeStep  yes;
+maxCo           0.5;
+maxAlphaCo      0.25;
+maxDeltaT       0.1;
+
+writeControl    adjustableRunTime;
+
+writeInterval   0.5;
+
+purgeWrite      0;
+
+writeFormat     ascii;
+
+writePrecision  9;
+
+writeCompression off;
+
+timeFormat      general;
+
+timePrecision   8;
+
+runTimeModifiable false;
+
+// functions
+// {
+//     fieldAverage1
+//     {
+//         type            fieldAverage;
+//         libs            (fieldFunctionObjects);
+//         writeControl    writeTime;
+//         fields
+//         (
+//             U.air
+//             {
+//                  mean        on;
+//                  prime2Mean  off;
+//                  base        time;
+//             }
+
+//             U.water
+//             {
+//                  mean        on;
+//                  prime2Mean  off;
+//                  base        time;
+//             }
+
+//             alpha.air
+//             {
+//                  mean        on;
+//                  prime2Mean  off;
+//                  base        time;
+//             }
+
+//             p
+//             {
+//                  mean        on;
+//                  prime2Mean  off;
+//                  base        time;
+//             }
+//         );
+//     }
+// }
+
+
+// ************************************************************************* //

@@ -1,0 +1,94 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      transportProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+phases
+(
+    gas
+    {
+        type            continuous;
+        rho             1.225;
+        nu              1.46e-05;
+        kappa           0.025;
+        Cp              1004.5;
+
+        diameterModel   constant;
+        constantCoeffs
+        {
+            d               3e-3;
+        }
+    }
+
+    oil
+    {
+        type            continuous;
+        rho             850;
+        nu              1.5e-05;
+        kappa           0.14;
+        Cp              2000;
+
+        diameterModel   constant;
+        constantCoeffs
+        {
+            d               1e-3;
+        }
+    }
+);
+
+sigmas
+(
+    (gas oil)       0.002
+);
+
+interfaceCompression
+(
+    (gas oil)       1
+);
+
+virtualMass
+(
+    (gas oil)       0.5
+);
+
+drag
+(
+    (gas oil)
+    {
+        type            blended;
+
+        gas
+        {
+            type                    SchillerNaumann;
+            residualPhaseFraction   1e-3;
+            residualSlip            1e-3;
+        }
+
+        oil
+        {
+            type                    SchillerNaumann;
+            residualPhaseFraction   1e-3;
+            residualSlip            1e-3;
+        }
+
+        residualPhaseFraction   1e-3;
+        residualSlip            1e-3;
+    }
+);
+
+// This is a dummy to support the turbulence model initialization
+transportModel  Newtonian;
+nu              0;
+
+// ************************************************************************* //

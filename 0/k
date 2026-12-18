@@ -1,0 +1,51 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      k;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+#include "U.gas"
+
+D_tubo  0.004; // Diámetro del tubo [m]
+Reynolds  #eval{ $U_gas * $D_tubo / 1.5e-5 };
+I_turbulenta  #eval{ 0.16 * pow($Reynolds, -0.125) };
+k_turbulenta  #eval{ 1.5 * pow($I_turbulenta, 2) * pow($U_gas, 2) };
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform $k_turbulenta;
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform $k_turbulenta;
+    }
+
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform $k_turbulenta;
+        value           uniform $k_turbulenta;
+    }
+
+    walls
+    {
+        type            kqRWallFunction; // Reynolds alto
+        // type            kLowRWallFunction; // Reynolds bajo
+        value           uniform $k_turbulenta;
+    }
+}
+
+// ************************************************************************* //

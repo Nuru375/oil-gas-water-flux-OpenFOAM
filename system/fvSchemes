@@ -1,0 +1,67 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSchemes;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+ddtSchemes
+{
+    default         Euler;
+}
+
+gradSchemes
+{
+    default         Gauss linear;
+}
+
+divSchemes
+{
+    default         none;
+
+    "div\(phi,alpha.*\)"            Gauss vanLeer;
+    "div\(phir,alpha.*,alpha.*\)"   Gauss vanLeer;
+
+    "div\(alphaPhi.*,U.*\)"         Gauss limitedLinearV 1;
+    "div\(phi.*,U.*\)"              Gauss limitedLinearV 1;
+
+    // Termodinamica y Energia
+    "div\(alphaPhi.*,h.*\)"         Gauss limitedLinear 1;
+    "div\(alphaPhi.*,K.*\)"         Gauss linear;
+    "div\(alphaPhi.*,p.*\)"         Gauss linear;
+
+    // Turbulencia ponderada por fase
+    "div\(alphaPhi.*,(k|epsilon).*\)" Gauss limitedLinear 1;
+    "div\(phi.*,(k|epsilon).*\)"      Gauss limitedLinear 1;
+
+    // Tensor de esfuerzos
+    div(Rc)                         Gauss linear;
+    "div\(alphaPhi.*,tau.*\)"       Gauss linear;
+}
+
+laplacianSchemes
+{
+    default         Gauss linear corrected;
+}
+
+interpolationSchemes
+{
+    default         linear;
+}
+
+snGradSchemes
+{
+    default         corrected;
+}
+
+
+// ************************************************************************* //

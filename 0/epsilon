@@ -1,0 +1,50 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      epsilon;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+#include "k"
+
+C_mu  0.09; // Constante de Smagorinsky-Lilly
+l_mezcla  #eval{ 0.07 * $D_tubo }; // Longitud de mezcla empírica [m]
+epsilon_turbulenta  #eval{ pow($C_mu, 0.75) * pow($k_turbulenta, 1.5) / $l_mezcla };
+
+dimensions      [0 2 -3 0 0 0 0];
+
+internalField   uniform $epsilon_turbulenta;
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform $epsilon_turbulenta;
+    }
+
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform $epsilon_turbulenta;
+        value           uniform $epsilon_turbulenta;
+    }
+
+    walls
+    {
+        type            epsilonWallFunction; // Reynolds alto
+        // type            epsilonLowReWallFunction; // Reynolds bajo
+        value           uniform $epsilon_turbulenta;
+    }
+}
+
+// ************************************************************************* //

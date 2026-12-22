@@ -1,5 +1,6 @@
 // Constantes del caso
 U_gas  0.05;
+U_liquid  0.0001;
 C_mu  0.09; // Constante de Smagorinsky-Lilly
 D_tubo  0.1524; // Diámetro del tubo [m]
 

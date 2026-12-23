@@ -22,13 +22,13 @@ startTime       0;
 
 stopAt          endTime;
 
-endTime         5;
+endTime         25;
 
 // Delta de tiempo y Couran
 deltaT          1e-5;
 adjustTimeStep  yes;
-maxCo           0.5;
-maxAlphaCo      0.25;
+maxCo           0.2;
+// maxAlphaCo      0.25; // IGNORAR --- No se usa en multiphaseEulerFoam
 maxDeltaT       0.1;
 
 writeControl    adjustableRunTime;
@@ -49,45 +49,64 @@ timePrecision   8;
 
 runTimeModifiable false;
 
-// functions
-// {
-//     fieldAverage1
-//     {
-//         type            fieldAverage;
-//         libs            (fieldFunctionObjects);
-//         writeControl    writeTime;
-//         fields
-//         (
-//             U.air
-//             {
-//                  mean        on;
-//                  prime2Mean  off;
-//                  base        time;
-//             }
+functions
+{
+    fieldMinMax
+    {
+        type            fieldMinMax;
+        libs            (fieldFunctionObjects);
 
-//             U.water
-//             {
-//                  mean        on;
-//                  prime2Mean  off;
-//                  base        time;
-//             }
+        writeControl    timeStep;
+        writeInterval   1;        // Imprime cada 10 pasos (poné 1 si querés todos)
 
-//             alpha.air
-//             {
-//                  mean        on;
-//                  prime2Mean  off;
-//                  base        time;
-//             }
+        mode            magnitude; // Calcula la magnitud |U| en lugar de componentes
+        location        true;      // Muestra las coordenadas (x y z) del mínimo y máximo
+        log             true;      // Imprime el resultado directamente en consola/log
 
-//             p
-//             {
-//                  mean        on;
-//                  prime2Mean  off;
-//                  base        time;
-//             }
-//         );
-//     }
-// }
+        fields
+        (
+            U.gas
+            U.oil
+        );
+    }
+
+    // fieldAverage1
+    // {
+    //     type            fieldAverage;
+    //     libs            (fieldFunctionObjects);
+    //     writeControl    writeTime;
+    //     fields
+    //     (
+    //         U.air
+    //         {
+    //              mean        on;
+    //              prime2Mean  off;
+    //              base        time;
+    //         }
+
+    //         U.water
+    //         {
+    //              mean        on;
+    //              prime2Mean  off;
+    //              base        time;
+    //         }
+
+    //         alpha.air
+    //         {
+    //              mean        on;
+    //              prime2Mean  off;
+    //              base        time;
+    //         }
+
+    //         p
+    //         {
+    //              mean        on;
+    //              prime2Mean  off;
+    //              base        time;
+    //         }
+    //     );
+    // }
+}
 
 
 // ************************************************************************* //

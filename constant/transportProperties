@@ -19,7 +19,7 @@ phases
     gas
     {
         type            continuous;
-        rho             1.225;
+        rho             1.225; // Densidad fija de gas [kg/m^3] >> Gas incompresible
         nu              1.46e-05;
         kappa           0.025;
         Cp              1004.5;
@@ -59,7 +59,7 @@ interfaceCompression
 
 virtualMass
 (
-    (gas oil)       0.5
+    (gas oil)       0
 );
 
 drag

@@ -22,7 +22,9 @@ boundaryField
 {
     inlet
     {
-        type                zeroGradient;
+        // type                zeroGradient;
+        type                fixedFluxPressure;
+        value               $internalField;
     }
 
     outlet
@@ -33,10 +35,9 @@ boundaryField
 
     walls
     {
-        // type                fixedFluxPressure;
-        type               zeroGradient;
-        // value               $internalField;
-        // value               uniform 1e5;
+        // type               zeroGradient;
+        type               fixedFluxPressure;
+        value              $internalField;
     }
 }
 

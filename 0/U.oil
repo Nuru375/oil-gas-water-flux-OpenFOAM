@@ -18,7 +18,7 @@ FoamFile
 
 dimensions      [0 1 -1 0 0 0 0];
 
-internalField   uniform (0 0 0);
+internalField   uniform ($U_liquid 0 0);
 
 boundaryField
 {
@@ -26,7 +26,6 @@ boundaryField
     {
         type            fixedValue;
         value           uniform ($U_liquid 0 0); // entre 0.05 y 0.25 m/s en dirección X
-        // value           uniform (0 0 0);
     }
     outlet
     {
